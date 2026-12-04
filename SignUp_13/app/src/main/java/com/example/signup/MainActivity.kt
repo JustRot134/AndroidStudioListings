@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import com.example.signup.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -29,9 +30,9 @@ class MainActivity : AppCompatActivity() {
             val password = binding.etPassword.text?.toString() ?: ""
             val repeat = binding.etRepeat.text?.toString() ?: ""
 
-            binding.tilName.error = validateName(name)
+            binding.etName.doAfterTextChanged { binding.tilName.error = validateName(it?.toString() ?: "") }
             binding.tilEmail.error = validateEmail(email)
-            binding.tilAge.error = validateAge(ageText)
+            binding.etAge.doAfterTextChanged { binding.tilAge.error = validateAge(it?.toString() ?: "") }
             binding.tilPassword.error = validatePassword(password)
             binding.tilRepeat.error = if (repeat != password) "Пароли не совпадают" else null
 
@@ -40,6 +41,12 @@ class MainActivity : AppCompatActivity() {
                     binding.tilAge.error == null &&
                     binding.tilPassword.error == null &&
                     binding.tilRepeat.error == null
+
+            if (allValid) {
+                binding.tvResult.text = "Готово! $name, добро пожаловать."
+            } else {
+                binding.tvResult.text = ""
+            }
         }
     }
     private fun validateName(name: String): String? {
@@ -65,6 +72,7 @@ class MainActivity : AppCompatActivity() {
         return when {
             password.length < 6 -> "Минимум 6 символов"
             !password.any { it.isDigit() } -> "Нужна хотя бы одна цифра"
+            !password.any { it.isUpperCase() } -> "Нужна хотя бы одна заглавная буква"
             else -> null
         }
     }
