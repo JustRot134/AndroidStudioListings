@@ -94,6 +94,13 @@
                 android:text="@string/btn_map" />
 
             <Button
+                android:id="@+id/btnWriteLetter"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_write_letter" />
+
+            <Button
                 android:id="@+id/btnPickPhoto"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"

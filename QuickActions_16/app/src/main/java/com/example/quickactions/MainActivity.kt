@@ -1,4 +1,4 @@
-package com.example.actions
+package com.example.quickactions
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -16,10 +16,12 @@ import com.example.quickactions.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
+    private var photoUriSaved: Uri? = null
     private val pickPhoto =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) {
                 binding.ivPhoto.setImageURI(uri)
+                photoUriSaved = uri
             } else {
                 Toast.makeText(this, "Фото не выбрано", Toast.LENGTH_SHORT).show()
             }
@@ -50,10 +52,15 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnShare.setOnClickListener {
             val sendIntent = Intent(Intent.ACTION_SEND)
-            sendIntent.type = "text/plain"
-            sendIntent.putExtra(Intent.EXTRA_TEXT,
-                binding.etShare.text.toString())
-            openIntent(Intent.createChooser(sendIntent, "Поделиться через"))
+            if (photoUriSaved != null) {
+                sendIntent.type = "image/*"
+                sendIntent.putExtra(Intent.EXTRA_STREAM, photoUriSaved)
+                openIntent(Intent.createChooser(sendIntent, "Поделиться через"))
+            } else {
+                sendIntent.type = "text/plain"
+                sendIntent.putExtra(Intent.EXTRA_TEXT, binding.etShare.text.toString())
+                openIntent(Intent.createChooser(sendIntent, "Поделиться через"))
+            }
         }
 
         binding.btnMap.setOnClickListener {
@@ -62,6 +69,13 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnPickPhoto.setOnClickListener {
             pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+
+        binding.btnWriteLetter.setOnClickListener {
+            val writeIntent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+            writeIntent.putExtra(Intent.EXTRA_EMAIL, arrayOf("teacher@example.com"))
+            writeIntent.putExtra(Intent.EXTRA_SUBJECT, "Домашнее задание")
+            openIntent(writeIntent)
         }
     }
     private fun openIntent(intent: Intent) {
