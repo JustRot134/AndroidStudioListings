@@ -1,11 +1,14 @@
 package com.example.contacts
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.helper.widget.Grid
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.contacts.databinding.ActivityMainBinding
 
@@ -43,10 +46,9 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        binding.rvContacts.layoutManager = LinearLayoutManager(this)
+        binding.rvContacts.layoutManager = GridLayoutManager(this, 2)
 
-        binding.rvContacts.addItemDecoration(DividerItemDecoration(this,
-            DividerItemDecoration.VERTICAL))
+        binding.rvContacts.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
 
         binding.rvContacts.adapter = ContactAdapter(contacts)
     }
