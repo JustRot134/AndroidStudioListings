@@ -30,19 +30,25 @@ class DetailActivity : AppCompatActivity() {
         val name = intent.getStringExtra(EXTRA_NAME) ?: ""
         val price = intent.getIntExtra(EXTRA_PRICE, 0)
         val description = intent.getStringExtra(EXTRA_DESCRIPTION) ?: ""
+        val weight = intent.getIntExtra(EXTRA_WEIGHT, 0)
         val emoji = intent.getStringExtra(EXTRA_EMOJI) ?: ""
+
         binding.tvEmoji.text = emoji
         binding.tvName.text = name
+        binding.tvWeight.text = "Вес: " + weight.toString() + " г."
         binding.tvDescription.text = description
+
         showTotal(price)
         binding.btnPlus.setOnClickListener {
             quantity++
             showTotal(price)
         }
+
         binding.btnMinus.setOnClickListener {
             if (quantity > 1) quantity--
             showTotal(price)
         }
+
         binding.btnOrder.setOnClickListener {
             Toast.makeText(this, "Заказ принят: $name × $quantity",
                 Toast.LENGTH_SHORT).show()
