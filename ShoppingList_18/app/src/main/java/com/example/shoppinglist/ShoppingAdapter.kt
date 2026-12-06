@@ -5,21 +5,22 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.shopping.databinding.ItemShoppingBinding
+import com.example.shoppinglist.databinding.ItemShoppingBinding
 
 class ShoppingAdapter(
     private val onToggle: (ShoppingItem) -> Unit,
+    private val onPlus: (ShoppingItem) -> Unit,
+    private val onMinus: (ShoppingItem) -> Unit,
     private val onDelete: (ShoppingItem) -> Unit
 ) : ListAdapter<ShoppingItem, ShoppingAdapter.ItemViewHolder>(DiffCallback) {
-
     class ItemViewHolder(val binding: ItemShoppingBinding) : RecyclerView.ViewHolder(binding.root)
-
     object DiffCallback : DiffUtil.ItemCallback<ShoppingItem>() {
-        override fun areItemsTheSame(oldItem: ShoppingItem, newItem: ShoppingItem): Boolean {
+        override fun areItemsTheSame(oldItem: ShoppingItem, newItem:
+        ShoppingItem): Boolean {
             return oldItem.id == newItem.id
         }
-
-        override fun areContentsTheSame(oldItem: ShoppingItem, newItem: ShoppingItem): Boolean {
+        override fun areContentsTheSame(oldItem: ShoppingItem, newItem:
+        ShoppingItem): Boolean {
             return oldItem == newItem
         }
     }
@@ -33,9 +34,11 @@ class ShoppingAdapter(
         val item = getItem(position)
         holder.binding.tvName.text = item.name
         holder.binding.cbBought.isChecked = item.bought
-
         holder.binding.tvName.alpha = if (item.bought) 0.4f else 1f
+        holder.binding.tvNumber.text = item.quantity.toString()
 
+        holder.binding.btnPlus.setOnClickListener { onPlus(item) }
+        holder.binding.btnMinus.setOnClickListener { onMinus(item) }
         holder.binding.cbBought.setOnClickListener { onToggle(item) }
         holder.binding.btnDelete.setOnClickListener { onDelete(item) }
     }
